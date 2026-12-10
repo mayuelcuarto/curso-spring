@@ -59,3 +59,15 @@ function previsualizar(){
 		vista.style.backgroundImage = 'url("' + e.target.result + '")';
 	}
 }
+
+function eliminarPelicula(btn){
+	let id = btn.dataset.id;
+	let node = btn.parentElement.parentElement;
+	let arrayIds = $("#ids").val().split(",").filter(idActor => idActor != id);
+	
+	$("#ids").val(arrayIds.join(","));
+	
+	$(`#protagonistas option[value="${id}"]`).prop("disabled", false);
+	
+	$(node).remove();
+}

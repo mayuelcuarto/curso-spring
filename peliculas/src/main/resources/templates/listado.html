@@ -22,6 +22,8 @@
 					<td th:text="${pelicula.genero.nombre}"></td>
 					<td>
 						<a th:href="@{'/pelicula/' + ${pelicula.id}}">Editar</a>
+						<a th:href="@{'/pelicula/' + ${pelicula.id} + '/eliminar'}"
+						   onclick="return confirm('¿Eliminar esta película?')">Eliminar</a>
 					</td>
 				</tr>
 			</tbody>

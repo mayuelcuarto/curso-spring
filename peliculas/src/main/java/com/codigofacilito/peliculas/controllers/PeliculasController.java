@@ -120,4 +120,10 @@ public class PeliculasController {
 		model.addAttribute("peliculas", service.findAll());
 		return "listado";
 	}
+
+	@GetMapping("/pelicula/{id}/eliminar")
+	public String eliminar(@PathVariable(name = "id") Long id) {
+		service.delete(id);
+		return "redirect:/listado";
+	}
 }
